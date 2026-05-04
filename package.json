@@ -1,0 +1,24 @@
+{
+  "name": "campus-opportunity-app",
+  "version": "1.0.0",
+  "description": "Personalized campus opportunity intelligence backend",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "smoke": "node src/scripts/smokeTest.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "dayjs": "^1.11.20",
+    "express": "^5.2.1",
+    "googleapis": "^171.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

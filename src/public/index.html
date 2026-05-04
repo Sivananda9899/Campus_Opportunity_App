@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Opportunity Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer bg-1"></div>
+    <div class="bg-layer bg-2"></div>
+
+    <main class="layout">
+      <header class="hero panel">
+        <div>
+          <p class="eyebrow">IITM Opportunity Graph</p>
+          <h1>Campus Opportunity Intelligence Dashboard</h1>
+          <p class="subtitle">
+            Live view of categorized opportunities, urgency signals, and personalized branches from your Gmail data.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <span id="lastUpdated">Last updated: --</span>
+          <button id="refreshAllBtn" class="btn btn-primary">Refresh Dashboard</button>
+        </div>
+      </header>
+
+      <section class="controls panel">
+        <div class="control-grid">
+          <label>
+            User ID
+            <input id="userIdInput" value="student_123" />
+          </label>
+          <label>
+            Summary Date
+            <input id="summaryDateInput" type="date" />
+          </label>
+          <label>
+            Gmail Query
+            <input id="gmailQueryInput" value="newer_than:14d" />
+          </label>
+          <label>
+            Max Emails
+            <input id="gmailMaxInput" type="number" min="1" max="100" value="30" />
+          </label>
+        </div>
+        <div class="control-actions">
+          <button id="connectGmailBtn" class="btn">Connect Gmail</button>
+          <button id="syncGmailBtn" class="btn btn-primary">Sync Gmail</button>
+          <button id="loadSummaryBtn" class="btn">Load Summary</button>
+          <button id="loadTreeBtn" class="btn">Load Tree</button>
+        </div>
+        <p id="statusText" class="status">Ready.</p>
+      </section>
+
+      <section class="kpis">
+        <article class="kpi panel">
+          <h2>Active</h2>
+          <p id="kpiActive">0</p>
+        </article>
+        <article class="kpi panel">
+          <h2>Received Today</h2>
+          <p id="kpiReceivedToday">0</p>
+        </article>
+        <article class="kpi panel">
+          <h2>Due Today</h2>
+          <p id="kpiDueToday">0</p>
+        </article>
+        <article class="kpi panel">
+          <h2>Due Soon</h2>
+          <p id="kpiDueSoon">0</p>
+        </article>
+        <article class="kpi panel">
+          <h2>Urgent</h2>
+          <p id="kpiUrgent">0</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Top Categories</h2>
+        </div>
+        <div id="categoryBars" class="bars"></div>
+      </section>
+
+      <section class="cards-grid">
+        <article class="panel">
+          <h2>Urgent</h2>
+          <ul id="urgentList" class="item-list"></ul>
+        </article>
+        <article class="panel">
+          <h2>Due Today</h2>
+          <ul id="dueTodayList" class="item-list"></ul>
+        </article>
+        <article class="panel">
+          <h2>Due Soon</h2>
+          <ul id="dueSoonList" class="item-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Opportunity Tree</h2>
+          <span class="mono">/api/opportunities/tree</span>
+        </div>
+        <div id="treeRoot" class="tree"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Recent Opportunities</h2>
+          <span class="mono">Sorted by priority</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Deadline</th>
+                <th>Urgency</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody id="opportunitiesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
